@@ -120,9 +120,43 @@ MCP may wait roughly 60 seconds and return the result directly, or return an ide
 
 Sources: [Import API](https://developers.abyssale.com/api-reference/createDesignImport), [Uploads](https://developers.abyssale.com/rest-api/designs/import/upload-assets), [Status](https://developers.abyssale.com/rest-api/designs/import/status), `import_design_from_json` and `check_design_import_status` contracts.
 
-## No content update: plan imports
+## Edit a saved design
 
-The connector can't update a design's layers or formats: every re-import creates a new design. Therefore validate the multi-format layout with a mockup before the first import, iterate with generation overrides (copy, colors, font size, `hidden`, `illustration_file`) that don't change the saved design but prove a fix, use a drafts project for exploration (pick one with `list_projects`, or create one with `create_project` if the user agrees), and name versions (`… (v2)`). When the user approves the final version, list the drafts and test designs and offer to delete them with `delete_design` (needs the `delete:design` scope; no undo — confirm first). The scratch design used for AI images can be kept for later tasks. `rename_design` and `move_design` can rename the final design and move it to the right project (moving resets its review/approval status).
+A **static** design is changed in place: import it once, then iterate on the same design. Its ID,
+links and integrations stay; each commit is one new version in its history.
+
+1. **Read it**: `get_design` for the layer names and types, `get_design_format` for each format's
+   boxes (x, y, width, height in px) before moving anything.
+2. **Draft**: `edit_design` with `elements` (layer → properties) or ordered `operations`
+   (`set`, `add`, `remove`). Pass `base_version` when the draft opens so a design saved by someone
+   else meanwhile is refused (`design_changed`) instead of overwritten. Further calls with the same
+   `draft_id` add edits; the last value of each property wins. Nothing is saved.
+3. **Approve**: show the user every change the draft lists and get their approval.
+4. **Commit**: `commit_design_edits` saves one version and renders the edited formats' previews
+   (`details.version`, `details.formats[].preview_url`, `details.warnings`). A refused edit names
+   its layer and code; nothing is saved and the draft stays open to fix.
+
+What to know:
+
+| Topic | Behaviour |
+|---|---|
+| Editable properties | text/button: `payload`, `color`, `font`, `font_weight`, `font_size`; button also `background_color`, `icon_url`, `icon_color`; image/logo: `image_url`; shape: `shape`, `background_color`; qrcode: `payload`, `foreground_color`, `background_color`; rating: `rating_score`, `star_color`, `background_color`; illustration: `illustration_type` + `illustration_file` (together), `illustration_color`; every layer: `opacity`, `hidden`; `root`: `background_color` |
+| Add / remove | Apply to **every** format. An added layer is the editor's default one of its type, adapted to each format unless `layout` gives that format its box |
+| Move / resize | A `set` with `layout`: format → `{x, y, width?, height?}`. Only the formats named change. A text or button box too small grows (`box_grown`); a QR code or rating keeps its ratio (`aspect_kept`); a group moves with its layers, never resized |
+| `font_size` | Given in one format (`reference_format`, else the first edited); **every other format keeps its proportion**. To change one format's size only, open a draft on that format alone (`formats: ["story"]`) |
+| Text that grows | A text's box grows with its content when it is committed: after the commit, read the formats again (`get_design_format`) and check overlaps before showing the result |
+| Not editable this way | Line height, alignment, letter spacing, radius, borders, shadows, gradients, rotation, image framing and filters, layers inside a group (the group only moves). Animated, print and multipage designs. For these, re-import (below) |
+| Drafts | One per design (opening another drops it), expires 24 h after its last edit. Editing is free |
+
+### When a re-import is still needed
+
+For a change `edit_design` can't make, or a design type it doesn't take, the change is a re-import:
+it creates a new design with a new ID. Validate the layout before the first import (a mockup of
+every format is cheap), use a drafts project for exploration (`list_projects`, or `create_project`
+if the user agrees), and name versions (`… (v2)`). When the user approves the final version, offer
+to delete the drafts with `delete_design` (`delete:design` scope; no undo — confirm first).
+`rename_design` and `move_design` can rename the final design and move it to the right project
+(moving resets its review/approval status).
 
 ## Choose rendering and check all results
 
