@@ -12,7 +12,7 @@ Collect what makes this design belong to this client before any visual choice:
 | Input | Where it comes from |
 |---|---|
 | Objective, audience, channel, action expected | The brief; ask only what changes the result |
-| Brand: logo, colours, fonts, tone, mandatory mentions | Brand URL ([visual target](../SKILL.md#2-define-the-visual-target)), supplied assets, workspace fonts (`list_fonts`, `type="custom"`) |
+| Brand: logo, colours, fonts, tone, mandatory mentions | The brand's website (logo, colours in its CSS, fonts, tone), supplied assets, workspace fonts (`list_fonts`, `type="custom"`) |
 | Subject's world: its materials, places, culture, vocabulary | The product or service itself (yoga: breath, stretch, morning light, mats, studios, slowness) |
 
 Derive the visual choices from the subject's world and the brand, never from what a design "of this
@@ -73,7 +73,7 @@ panel when it is not).
 - **Three zones** for advertising formats: top for the brand or the promise, middle for the message
   and the visual, bottom for the action (CTA, QR code, URL). Editorial and typographic work may
   break this deliberately.
-- **Recompose each format**: a story is not a stretched square ([adapt formats](../SKILL.md#4-adapt-formats-and-content)).
+- **Recompose each format**: a story is not a stretched square.
   Change the reading axis, the line breaks and the relative sizes; keep the intent recognisable.
 - **White space is a material**: leave at least a quarter of the canvas free of content in
   calm directions; dense directions (collage, anti-design) choose density on purpose.

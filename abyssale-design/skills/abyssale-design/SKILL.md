@@ -31,6 +31,7 @@ Rule of thumb: **Codex makes images with ImageGen; Claude makes images with Abys
 | Runtime-specific tools, image generation, uploads, render inspection | runtime-codex.md / runtime-claude.md / runtime-no-shell.md |
 | Verified native catalog: shapes, patterns, masks, filters, gradients, illustrations, text/button props, image AI, format presets, auto-layout | [Capabilities](references/capabilities.md) |
 | Choosing a direction for this client, palette, composition, hard rules, defaults to avoid, self-critique | [Art direction](references/art-direction.md) |
+| Improving an existing design: what to look at, which edits to propose, showing the draft before the commit | [Editing a design](references/edit.md) |
 | Creative direction, fidelity, depth, assets, adaptation by format | [Design and decomposition](references/visual-workflow.md) |
 | Layer types, typography, rotation, Button, markup, SVG lettering | [Layers and text](references/native-layers.md) |
 | JSON, tools, fonts, uploads, tracking, troubleshooting | [Import and MCP](references/import-and-mcp.md) |

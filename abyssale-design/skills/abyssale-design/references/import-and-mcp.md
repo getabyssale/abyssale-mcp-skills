@@ -140,12 +140,12 @@ What to know:
 
 | Topic | Behaviour |
 |---|---|
-| Editable properties | text/button: `payload`, `color`, `font`, `font_weight`, `font_size`; button also `background_color`, `icon_url`, `icon_color`; image/logo: `image_url`; shape: `shape`, `background_color`; qrcode: `payload`, `foreground_color`, `background_color`; rating: `rating_score`, `star_color`, `background_color`; illustration: `illustration_type` + `illustration_file` (together), `illustration_color`; every layer: `opacity`, `hidden`; `root`: `background_color` |
+| Editable properties | text/button: `payload`, `color`, `font`, `font_weight`, `font_size`, `line_height`, `char_spacing`, `text_align` (+ `vertical_align` on text); button also `background_color`, `icon_url`, `icon_color`, `text_shadow`; image: `image_url`, `fitting_type`, `alignment`, `filter_name` + `filter_properties`; logo: `image_url`, `alignment`; shape: `shape`, `background_color`; qrcode: `payload`, `foreground_color`, `background_color`; rating: `rating_score`, `star_color`, `background_color`; illustration: `illustration_type` + `illustration_file` (together), `illustration_color`, `alignment`; effects with the import's shapes: `radius` (image, logo, button, shape), `stroke` (text, button, image, shape), `shadow` (text, button, image, logo, shape, rating), `null` removes one; gradient tokens on `background_color` (root, shape, button) and `color` (text, button); every layer: `rotation` (about the centre), `opacity`, `hidden`; `root`: `background_color` |
 | Add / remove | Apply to **every** format. An added layer is the editor's default one of its type, adapted to each format unless `layout` gives that format its box |
 | Move / resize | A `set` with `layout`: format → `{x, y, width?, height?}`. Only the formats named change. A text or button box too small grows (`box_grown`); a QR code or rating keeps its ratio (`aspect_kept`); a group moves with its layers, never resized |
 | `font_size` | Given in one format (`reference_format`, else the first edited); **every other format keeps its proportion**. To change one format's size only, open a draft on that format alone (`formats: ["story"]`) |
 | Text that grows | A text's box grows with its content when it is committed: after the commit, read the formats again (`get_design_format`) and check overlaps before showing the result |
-| Not editable this way | Line height, alignment, letter spacing, radius, borders, shadows, gradients, rotation, image framing and filters, layers inside a group (the group only moves). Animated, print and multipage designs. For these, re-import (below) |
+| Not editable this way | Layers inside a group (the group only moves), masks, overlays, paddings, text decoration. Animated, print and multipage designs. For these, re-import (below) |
 | Drafts | One per design (opening another drops it), expires 24 h after its last edit. Editing is free |
 
 ### When a re-import is still needed
