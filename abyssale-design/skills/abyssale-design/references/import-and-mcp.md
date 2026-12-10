@@ -127,9 +127,10 @@ links and integrations stay; each commit is one new version in its history.
 
 1. **Read it**: `get_design` for the layer names and types, `get_design_format` for each format's
    boxes (x, y, width, height in px) before moving anything.
-2. **Draft**: `edit_design` with `elements` (layer → properties) or ordered `operations`
-   (`set`, `add`, `remove`). Pass `base_version` when the draft opens so a design saved by someone
-   else meanwhile is refused (`design_changed`) instead of overwritten. Further calls with the same
+2. **Draft**: `edit_design` with ordered `operations` (`set {layer, properties}`, `add`, `remove`).
+   The draft records the version it opened on: its commit is refused (`design_changed`) if the
+   design is saved meanwhile, instead of overwriting it. To cover the time before the draft opens,
+   pass the `details.version` of your last commit as `base_version`. Further calls with the same
    `draft_id` add edits; the last value of each property wins. Nothing is saved.
 3. **Approve**: show the user every change the draft lists and get their approval.
 4. **Commit**: `commit_design_edits` saves one version and renders the edited formats' previews
