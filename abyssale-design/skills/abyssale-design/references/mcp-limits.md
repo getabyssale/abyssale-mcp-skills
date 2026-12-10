@@ -8,4 +8,4 @@ These settings exist in Abyssale designs but can't be set through `import_design
 | Custom HTML code layer (animated designs) | Not an import type; `get_design` may list it as `code`, with no overridable attributes |
 | Video: fitting, alignment, masks | Not import properties for video layers |
 
-Before re-importing a corrected copy of an existing design, read every export warning (`property_not_representable`): the listed settings are lost in the new version. Tell the user which ones, before they approve the new version.
+A static design can be changed in place with `edit_design`, which keeps every setting it doesn't touch ([editing](import-and-mcp.md#edit-a-saved-design)). Before re-importing a corrected copy of an existing design, read every export warning (`property_not_representable`): the listed settings are lost in the new version. Tell the user which ones, before they approve the new version.

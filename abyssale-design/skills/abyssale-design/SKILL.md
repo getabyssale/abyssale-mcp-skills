@@ -9,7 +9,7 @@ Preserve artistic intent and intended use through an **editable, native structur
 
 ## Scopes
 
-The Abyssale MCP server must be connected with the scopes for the tools you use: `read:design`, `read:project`, `read:font`, `import:design` and `generate:banner`; `read:credits` to report credits; `write:project` to create a project; `write:design` to rename or move a design; `delete:design` to delete drafts. If a call fails with an insufficient-scope error, tell the user to reconnect the connector and grant that scope.
+The Abyssale MCP server must be connected with the scopes for the tools you use: `read:design`, `read:project`, `read:font`, `import:design` and `generate:banner`; `read:credits` to report credits; `write:project` to create a project; `write:design` to edit, rename or move a design; `delete:design` to delete drafts. If a call fails with an insufficient-scope error, tell the user to reconnect the connector and grant that scope.
 
 ## 0. Identify the runtime first
 
@@ -30,6 +30,8 @@ Rule of thumb: **Codex makes images with ImageGen; Claude makes images with Abys
 |---|---|
 | Runtime-specific tools, image generation, uploads, render inspection | runtime-codex.md / runtime-claude.md / runtime-no-shell.md |
 | Verified native catalog: shapes, patterns, masks, filters, gradients, illustrations, text/button props, image AI, format presets, auto-layout | [Capabilities](references/capabilities.md) |
+| Choosing a direction for this client, palette, composition, hard rules, defaults to avoid, self-critique | [Art direction](references/art-direction.md) |
+| Improving an existing design: what to look at, which edits to propose, showing the draft before the commit | [Editing a design](references/edit.md) |
 | Creative direction, fidelity, depth, assets, adaptation by format | [Design and decomposition](references/visual-workflow.md) |
 | Layer types, typography, rotation, Button, markup, SVG lettering | [Layers and text](references/native-layers.md) |
 | JSON, tools, fonts, uploads, tracking, troubleshooting | [Import and MCP](references/import-and-mcp.md) |
@@ -45,13 +47,13 @@ Identify objective, exact content, references, assets, formats, medium and expec
 
 | Request | Starting point |
 |---|---|
-| Open-ended creation | Brand research → direction → mockup (runtime image path, vector mockup, or a first native import) |
+| Open-ended creation | Brand research → 2–3 named directions, user picks ([art direction](references/art-direction.md)) → mockup (runtime image path, vector mockup, or a first native import) |
 | Reproducing a reference | Treat it as the target; do not regenerate what must be preserved |
 | Targeted correction | Read the design + full export; change only the cause |
 | Format adaptation | Preserve invariants and recompose for the new formats |
 | Dynamic template | Separate fixed/variable content; plan long/short copy, languages, image swaps |
 
-Establish the output type: static, animated, print or multipage. Typographic, editorial or abstract visuals need no photo, cut-out or CTA. Before a structural change to an existing design, read its formats and its full export (take `.payload` from `get_design_as_import` and add a `target`). Then fix it through the MCP: change the exported JSON and re-import it as a new version (see §5). A re-import creates a new object; a generation override never modifies the saved design.
+Establish the output type: static, animated, print or multipage. Typographic, editorial or abstract visuals need no photo, cut-out or CTA. Before a structural change to an existing design, read its formats and its full export (take `.payload` from `get_design_as_import` and add a `target`). Then fix it through the MCP: a static design is changed in place with `edit_design` (see §5); other types are re-imported as a new design. A re-import creates a new object; a generation override never modifies the saved design.
 
 ## 2. Define the visual target
 
@@ -59,7 +61,7 @@ Establish the output type: static, animated, print or multipage. Typographic, ed
 
 **Regulated sectors** (finance, health, alcohol, gambling, credit…): mandatory risk mention on every format, non-promissory benefit wording, only figures the brand publishes, compliance validation flagged to the user.
 
-Define hierarchy, composition, palette, typographic intent and rhythm. Keep creative freedom at mockup stage (no font or specimen imposed unless the brief requires it). From the chosen direction, list visible invariants — text silhouette and weight, colors and punctuation, size ratios, angles, motifs, placements, front/back relations. A clean but weaker rebuild is not a faithful one. When feedback is "too plain", change a real lever (composition, title mass, illustration, contrast, iconography), not random ornaments.
+Define hierarchy, composition, palette, typographic intent and rhythm with the [art direction method](references/art-direction.md): directions derived from this client and its subject, a three-tier palette, the hard rules of the medium, and a review against the defaults to avoid before building. Keep creative freedom at mockup stage (no font or specimen imposed unless the brief requires it). From the chosen direction, list visible invariants — text silhouette and weight, colors and punctuation, size ratios, angles, motifs, placements, front/back relations. A clean but weaker rebuild is not a faithful one. When feedback is "too plain", change a real lever (composition, title mass, illustration, contrast, iconography), not random ornaments.
 
 ## 3. Derive the structure
 
@@ -110,12 +112,12 @@ With a shell, generate the payload with a script (template in [capabilities.md](
 - Assets, in order: Abyssale-hosted URLs (reuse those returned by `get_design_as_import` or by a generation — no upload, and no risk of a site blocking Abyssale's fetcher) → public HTTPS (brand sites behind a WAF may return 502 to Abyssale) → data URI (base64, 100 KB max, read from the file by a tool — never typed) → local file upload, only if you can run the returned `upload_command` yourself. Never hand upload commands to the user.
 - Keep the `import_id`; imports are not idempotent. Read all warnings.
 - AI steps cost AI credits that vary by model: never estimate a cost in advance. Before more than a few AI calls, say how many you plan; afterwards report the credits actually used (`get_remaining_credits` before and after).
-- **The connector can't edit a design's content.** Every re-import creates a new design: validate the layout before the first import (a local mockup of every format is cheap), iterate cheaply with generation overrides, and name versions clearly. Once the final version is approved, offer to delete the drafts with `delete_design` — after the user confirms, as there is no undo — and to rename (`rename_design`) or move (`move_design`) the final design. A corrected version has a new ID: tell the user, since links or integrations using the old design must be updated. The scratch design used for AI images can be kept for later tasks.
+- **Import once, then edit the same design.** A static design is changed in place with `edit_design` (texts, colours, fonts, images, visibility, layers added or removed, moves and resizes) and saved with `commit_design_edits`: one new version in the design's history, same ID, previews rendered. Show the draft's changes and get approval before each commit ([editing](references/import-and-mcp.md#edit-a-saved-design)). Animated, print and multipage designs can't be edited yet: a correction is a re-import, which creates a new design with a new ID (tell the user: links and integrations to the old one must be updated), and drafts are offered for deletion with `delete_design` after confirmation. `rename_design` and `move_design` finish the job. The scratch design used for AI images can be kept for later tasks.
 
 Some settings aren't available through the MCP ([MCP limits](references/mcp-limits.md)): say so instead of inventing a property.
 
 ## 6. Verify and deliver
 
-Render the **saved** design (one `generate_banners_async` for several formats, or `generate_static_banner` per format) and inspect every format as an image — a contact sheet helps. Check exact copy, graphic impact, real rendered font sizes, holes left by wrapping, margins and safe zones, crops, contrast of key objects, legal mentions, overlaps, CTA box vs label. **Check the edges**: along each border (especially story top/bottom and landscape sides), the decor must continue — any flat empty band or unused panel area outside the safe zone is a defect to fix, not a margin. `DONE` and zero warnings prove nothing visually. Test a long-copy variant on the most constrained format. Fix causes, re-render affected formats, then stop iterating.
+Render the **saved** design (one `generate_banners_async` for several formats, or `generate_static_banner` per format) and inspect every format as an image — a contact sheet helps. Check exact copy, graphic impact, real rendered font sizes, holes left by wrapping, margins and safe zones, crops, contrast of key objects, legal mentions, overlaps, CTA box vs label. **Check the edges**: along each border (especially story top/bottom and landscape sides), the decor must continue — any flat empty band or unused panel area outside the safe zone is a defect to fix, not a margin. `DONE` and zero warnings prove nothing visually. Test a long-copy variant on the most constrained format. Score every format with the [self-critique grid](references/art-direction.md#7-self-critique-before-showing) and fix anything under 4 before showing it. Fix causes, re-render affected formats, then stop iterating.
 
 Deliver: link/id and project, a real preview, formats produced, substitutions (fonts, assets), non-editable parts (SVG art, vector lettering), which images are AI-generated and AI credits used, drafts and test designs to delete (the scratch design can be kept), items needing brand or compliance validation. Keep the payload, SVGs and assets as files. Distinguish prepared / imported / saved / rendered / inspected. Remove construction leftovers hidden everywhere; in targeted fixes, only clean what your change made useless.

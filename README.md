@@ -8,7 +8,7 @@ These skills drive the [Abyssale MCP server](https://developers.abyssale.com/mcp
 
 | Skill | What it does |
 |---|---|
-| [`abyssale-design`](./abyssale-design) | Create, adapt or fix editable Abyssale designs (static, animated, print, multipage) from a brief, a brand URL, a reference or an existing design — with brand research, AI images and visual QA |
+| [`abyssale-design`](./abyssale-design) | Create, adapt or fix editable Abyssale designs (static, animated, print, multipage) from a brief, a brand URL, a reference or an existing design — with art direction made for each client, brand research, AI images, in-place editing and visual QA |
 | [`abyssale-import`](./abyssale-import) | Import a design into Abyssale from a JSON payload, with images passed as URLs |
 | [`figma-to-abyssale`](./figma-to-abyssale) | Recreate a Figma design as a native, fully-editable Abyssale design |
 | [`html-to-abyssale`](./html-to-abyssale) | Recreate an HTML/CSS banner (HTML5 ad, email banner, design-tool export) as a native Abyssale design, including best-effort CSS/GSAP animation |
