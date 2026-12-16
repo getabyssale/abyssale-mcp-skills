@@ -38,5 +38,5 @@ Download `file.cdn_url` or `file.url` and open it in the image viewer; for MP4/G
 - Set **`min_font_size`** on every variable text so longer copy shrinks to fit.
 - `validate_only` does not fetch URLs or resolve fonts.
 - Illustration layers (feather/material/undraw) with `primary_color` give editable icons and scenes — take Feather/Material names from `references/icons/` (`grep`; classic Material set) and use undraw only with a known name.
-- The connector can't edit a design's content: validate the layout with the ImageGen/vector mockup before the first import, iterate with generation overrides, then offer to delete the drafts (`delete_design`, after confirmation).
+- Validate the layout with the ImageGen/vector mockup before the first import, then iterate on the same static design with `edit_design` + `commit_design_edits` ([editing](import-and-mcp.md#edit-a-saved-design)); other design types are re-imported, and drafts are offered for deletion (`delete_design`, after confirmation).
 - Brand tokens from the site's CSS custom properties; regulated-sector mentions on every format.
