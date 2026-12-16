@@ -132,7 +132,7 @@ links and integrations stay; each commit is one new version in its history.
    design is saved meanwhile, instead of overwriting it. To cover the time before the draft opens,
    pass the `details.version` of your last commit as `base_version`. Further calls with the same
    `draft_id` add edits; the last value of each property wins. Nothing is saved.
-3. **Approve**: show the user every change the draft lists and get their approval.
+3. **Approve**: with a person in the conversation, show them every change the draft lists and get their approval; an unattended agent goes on once the draft holds what its caller asked for.
 4. **Commit**: `commit_design_edits` saves one version and renders the edited formats' previews
    (`details.version`, `details.formats[].preview_url`, `details.warnings`). A refused edit names
    its layer and code; nothing is saved and the draft stays open to fix.

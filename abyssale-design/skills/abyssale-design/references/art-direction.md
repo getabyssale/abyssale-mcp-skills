@@ -15,13 +15,21 @@ Collect what makes this design belong to this client before any visual choice:
 | Brand: logo, colours, fonts, tone, mandatory mentions | The brand's website (logo, colours in its CSS, fonts, tone), supplied assets, workspace fonts (`list_fonts`, `type="custom"`) |
 | Subject's world: its materials, places, culture, vocabulary | The product or service itself (yoga: breath, stretch, morning light, mats, studios, slowness) |
 
+Before any direction, note 3–5 concrete things that belong to this client only: a material, a place,
+a word they use, a product shape, a photo style, read from their site or assets. Each direction
+visibly uses at least one; a direction that would fit a competitor is not one.
+
 Derive the visual choices from the subject's world and the brand, never from what a design "of this
-kind" usually looks like. With no brand, propose one in the direction and get it approved.
+kind" usually looks like. With no brand, propose one in the direction, and get it approved when a
+person is in the conversation.
 
 ## 2. Propose 2–3 named directions
 
-For an open-ended creation, write 2 or 3 **distinct** directions and let the user choose before
-building. Each one:
+For an open-ended creation, write 2 or 3 **distinct** directions. With a person in the conversation,
+let them choose before building. With nobody to choose (an API call, an unattended agent): when the
+caller can choose, return the directions to it without building; when a `variant` number was given,
+build that direction; otherwise build ONE drawn at random among them, not the one you judge best,
+and name it and the others in the answer. Each direction has:
 
 - **A name** of 1–3 words that says the idea ("Morning Ritual", "Swiss Calm", "Raw Concrete Flow").
 - **An intent** in 2–3 sentences: what is seen first, the feeling, why it suits this audience.
@@ -87,7 +95,7 @@ panel when it is not).
 | Headline | ≥ 32 px on digital formats, ≤ 7 words per line, ≤ 3 lines in ads |
 | Body text | ≥ 16 px rendered on digital formats |
 | CTA | One per format, an action verb, ≥ 44 px high, the highest contrast of the design |
-| Text on ads | Under ~20 % of the surface (Meta penalises text-heavy ads) |
+| Text on social ads | Keep it light: platforms favour visual-led ads (the old 20 % rule is gone, the advice stays) |
 | Emphasis | Bold plus accent colour on 1–2 words at most |
 | Contrast | ≥ 4.5:1 for every text |
 

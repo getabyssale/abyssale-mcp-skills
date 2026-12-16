@@ -1,7 +1,7 @@
 # Editing a design
 
 Edit for the client, not for the edit. A draft is free and nothing is saved before the commit:
-use it to show, compare and let the user choose.
+use it to show, compare and let the person choose, when there is one.
 
 ## 1. Read before touching
 
@@ -43,7 +43,8 @@ that matter most. Each with what you see and why it helps:
 | Formats that no longer look like one campaign | Same colours, fonts and copy; boxes adapted per format |
 
 Present them as a short list the user can accept one by one. Put only the accepted ones in the
-draft.
+draft. With nobody to pick (an API call, an unattended agent), put the 2–4 edits in the draft and
+list each with its reason in the answer.
 
 ## 4. After each edit: check what moved
 
@@ -54,9 +55,10 @@ it and propose the fix as a new draft.
 
 ## 5. Show, then commit
 
-Before `commit_design_edits`: list the changes the draft holds, in the user's words ("headline:
-'Summer sale', in brand red"), and wait for a yes. One commit per approval: never commit to
-"see what it gives".
+With a person in the conversation, before `commit_design_edits`: list the changes the draft holds,
+in their words ("headline: 'Summer sale', in brand red"), and wait for a yes. One commit per
+approval: never commit to "see what it gives". An unattended agent commits once the draft holds
+what its caller asked for.
 
 ## 6. Never
 
